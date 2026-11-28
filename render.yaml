@@ -1,0 +1,14 @@
+# Render Blueprint (ixtiyoriy): Render'da "New > Blueprint" orqali shu repo'ni tanlang.
+services:
+  - type: web
+    name: teamflow-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite          # React Router uchun: har qanday yo'l index.html ni ochsin
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL      # https://<backend>.onrender.com/api
+        sync: false
